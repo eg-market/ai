@@ -30,12 +30,8 @@
   }
   .byline { color: #007185; font-size: .95rem; margin-bottom: 10px; }
 
-  /* ===== شريط الزر العلوي ===== */
-  .top-buy-wrap {
-    margin: 14px 0 6px;
-  }
+  .top-buy-wrap { margin: 14px 0 6px; }
 
-  /* ===== عدّاد النقرات المرئي ===== */
   .click-counter {
     margin-top: 8px;
     text-align: center;
@@ -46,7 +42,6 @@
     border-radius: 6px;
   }
 
-  /* ===== معرض الصور ===== */
   .images {
     display: flex; gap: 12px; overflow-x: auto;
     margin: 16px 0; padding-bottom: 8px;
@@ -113,7 +108,6 @@
   .specs div { padding: 6px 0; border-bottom: 1px dashed #eee; }
   .specs strong { color: #555; }
 
-  /* ========== تاريخ التحديث + الزر ========== */
   .last-updated {
     margin: 26px 0 12px; font-size: .95rem; color: #4a3a00;
     background: #fffbea; border-inline-start: 4px solid #ffb700;
@@ -172,7 +166,6 @@
   <div class="byline">قم بزيارة متجر جونسون</div>
   
 
-  <!-- ===== الزر الأصفر العلوي ===== -->
   
     <div class="top-buy-wrap">
       <a href="https://www.amazon.eg/dp/B07T2CBVZD?th=1&amp;linkCode=ll2&amp;tag=reels0f9-21&amp;linkId=596e0089e568b6607303d8827aa05104&amp;ref_=as_li_ss_tl"
@@ -240,12 +233,10 @@
     </div>
   
 
-  <!-- ============ تاريخ التحديث ============ -->
   <p class="last-updated">
     🕒 آخر تحديث لهذا المنتج: <strong>2026-12-14 22:53</strong>
   </p>
 
-  <!-- ============ الزر السفلي ============ -->
   
     <a href="https://www.amazon.eg/dp/B07T2CBVZD?th=1&amp;linkCode=ll2&amp;tag=reels0f9-21&amp;linkId=596e0089e568b6607303d8827aa05104&amp;ref_=as_li_ss_tl"
        class="btn-amazon"
@@ -276,12 +267,11 @@
   var AMAZON_URL = container.getAttribute('data-amazon-url') || '';
   var ASIN = container.getAttribute('data-asin') || '';
   var TRACK_BASE = (container.getAttribute('data-track-base') || '').replace(/\/+$/, '');
-  var SHOW_COUNTER = true; // اجعلها false إذا لا تريد إظهار العداد المرئي
+  var SHOW_COUNTER = true;
 
   var h1 = document.querySelector('h1');
   var PRODUCT_TITLE = h1 ? h1.textContent.trim() : '';
 
-  /* ===== تنظيف روابط صور أمازون ===== */
   function isAmazonImageUrl(url) {
     return /^https?:\/\/[^\/]*(media-amazon\.com|ssl-images-amazon\.com|images-amazon\.com|images\.amazon\.com)/i.test(url || '');
   }
@@ -319,10 +309,8 @@
     });
   }
 
-  // 1) تنظيف كل الصور
   container.querySelectorAll('img').forEach(upgradeImage);
 
-  // 2) توحيد الروابط إلى أمازون وتغليف الصور
   if (AMAZON_URL) {
     container.querySelectorAll('img').forEach(function (img) {
       var parentA = img.closest('a');
@@ -347,7 +335,6 @@
     });
   }
 
-  // 3) التتبع والعداد
   var trackDisabled = !TRACK_BASE || TRACK_BASE.indexOf('YOUR_SUBDOMAIN') !== -1;
   if (trackDisabled || !AMAZON_URL) return;
 
@@ -430,20 +417,23 @@
     var body = JSON.stringify(payload);
 
     try {
-      if (navigator.sendBeacon) {
-        var blob = new Blob([body], { type: 'text/plain;charset=UTF-8' });
-        if (navigator.sendBeacon(url, blob)) return;
-      }
-    } catch (e) {}
-
-    try {
       fetch(url, {
         method: 'POST',
-        mode: 'no-cors',
+        mode: 'cors',
+        credentials: 'omit',
         keepalive: true,
         headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
         body: body
-      });
+      }).catch(function () {});
+      return;
+    } catch (e) {}
+
+    try {
+      if (navigator.sendBeacon) {
+        var params = new URLSearchParams();
+        params.append('data', body);
+        navigator.sendBeacon(url, params);
+      }
     } catch (e) {}
   }
 
@@ -469,23 +459,21 @@
     var a = target && target.closest ? target.closest('a') : null;
     if (!a || !container.contains(a)) return;
     trackClick(classifyClick(a, target));
-    // لا نمنع الانتقال الافتراضي إلى أمازون
   }, true);
 
   container.addEventListener('auxclick', function (e) {
-    if (e.button !== 1) return; // الزر الأوسط
+    if (e.button !== 1) return;
     var target = e.target;
     var a = target && target.closest ? target.closest('a') : null;
     if (!a || !container.contains(a)) return;
     trackClick(classifyClick(a, target) + '_aux');
   }, true);
 
-  // 4) العداد المرئي (اختياري)
   if (SHOW_COUNTER && ASIN) {
     var el = document.getElementById('click-counter');
     if (el) {
       setTimeout(function () {
-        fetch(TRACK_BASE + '/count?asin=' + encodeURIComponent(ASIN), { cache: 'no-store' })
+        fetch(TRACK_BASE + '/count?asin=' + encodeURIComponent(ASIN) + '&_t=' + Date.now(), { cache: 'no-store' })
           .then(function (r) { return r.ok ? r.json() : null; })
           .then(function (data) {
             if (!data || typeof data.total !== 'number') return;
