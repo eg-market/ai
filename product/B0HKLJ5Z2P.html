@@ -30,12 +30,23 @@
   }
   .byline { color: #007185; font-size: .95rem; margin-bottom: 10px; }
 
-  /* ===== شريط الزر العلوي (أعلى الصورة) ===== */
+  /* ===== شريط الزر العلوي ===== */
   .top-buy-wrap {
     margin: 14px 0 6px;
   }
 
-  /* ===== معرض الصور (أوضح وأكبر) ===== */
+  /* ===== عدّاد النقرات المرئي ===== */
+  .click-counter {
+    margin-top: 8px;
+    text-align: center;
+    font-size: .85rem;
+    color: #555;
+    background: #f8f9fa;
+    padding: 6px 10px;
+    border-radius: 6px;
+  }
+
+  /* ===== معرض الصور ===== */
   .images {
     display: flex; gap: 12px; overflow-x: auto;
     margin: 16px 0; padding-bottom: 8px;
@@ -149,8 +160,10 @@
 </head>
 <body>
 
-<!-- رابط أمازون يُقرأ بأمان عبر data-amazon-url لتفادي مشكلة &amp; -->
-<div class="container" data-amazon-url="https://www.amazon.eg/dp/B0HKLJ5Z2P?linkCode=ll2&amp;tag=reels0f9-21&amp;linkId=56e8aa3eb9b8903fa3358f882277f6f8&amp;ref_=as_li_ss_tl">
+<div class="container"
+     data-amazon-url="https://www.amazon.eg/dp/B0HKLJ5Z2P?linkCode=ll2&amp;tag=reels0f9-21&amp;linkId=56e8aa3eb9b8903fa3358f882277f6f8&amp;ref_=as_li_ss_tl"
+     data-asin="B0HKLJ5Z2P"
+     data-track-base="https://ishoping-tracker.misconceptions-and-key-moments.workers.dev">
 
   <div class="breadcrumb">أزياء › بنات › مستلزمات › قبعات وطواقي › قبعات بيني وسكوليس</div>
 
@@ -159,7 +172,7 @@
   <div class="byline">العلامة التجارية: زين</div>
   
 
-  <!-- ===== الزر الأصفر العلوي (أعلى الصورة) ===== -->
+  <!-- ===== الزر الأصفر العلوي ===== -->
   
     <div class="top-buy-wrap">
       <a href="https://www.amazon.eg/dp/B0HKLJ5Z2P?linkCode=ll2&amp;tag=reels0f9-21&amp;linkId=56e8aa3eb9b8903fa3358f882277f6f8&amp;ref_=as_li_ss_tl"
@@ -168,6 +181,7 @@
          rel="nofollow sponsored noopener">
         اضغط للشراء أو لمشاهدة بيانات المنتج المحدَّثة
       </a>
+      <div class="click-counter" id="click-counter" hidden></div>
     </div>
   
 
@@ -215,7 +229,7 @@
     🕒 آخر تحديث لهذا المنتج: <strong>2026-12-14 22:53</strong>
   </p>
 
-  <!-- ============ الزر السفلي (كما هو) ============ -->
+  <!-- ============ الزر السفلي ============ -->
   
     <a href="https://www.amazon.eg/dp/B0HKLJ5Z2P?linkCode=ll2&amp;tag=reels0f9-21&amp;linkId=56e8aa3eb9b8903fa3358f882277f6f8&amp;ref_=as_li_ss_tl"
        class="btn-amazon"
@@ -244,17 +258,25 @@
   if (!container) return;
 
   var AMAZON_URL = container.getAttribute('data-amazon-url') || '';
-  if (!AMAZON_URL) return;
+  var ASIN = container.getAttribute('data-asin') || '';
+  var TRACK_BASE = (container.getAttribute('data-track-base') || '').replace(/\/+$/, '');
+  var SHOW_COUNTER = true; // اجعلها false إذا لا تريد إظهار العداد المرئي
 
-  // 1) حذف محددات المقاس من روابط صور أمازون للحصول على أعلى دقة
+  var h1 = document.querySelector('h1');
+  var PRODUCT_TITLE = h1 ? h1.textContent.trim() : '';
+
+  /* ===== تنظيف روابط صور أمازون ===== */
+  function isAmazonImageUrl(url) {
+    return /^https?:\/\/[^\/]*(media-amazon\.com|ssl-images-amazon\.com|images-amazon\.com|images\.amazon\.com)/i.test(url || '');
+  }
+
   function cleanAmazonImageUrl(url) {
-    if (!url) return url;
+    if (!url || !isAmazonImageUrl(url)) return url;
     var prev = '';
     var cleaned = url;
-    // إزالة أي مقاطع مثل ._AC_SL1500_. أو ._SS40_. أو ._SR300,300_. (قد تتكرر)
     while (cleaned !== prev) {
       prev = cleaned;
-      cleaned = cleaned.replace(/\._[a-z0-9,_]*_\./gi, '.');
+      cleaned = cleaned.replace(/\._[A-Za-z0-9,_]+_\./g, '.');
     }
     return cleaned;
   }
@@ -264,55 +286,201 @@
     if (orig) {
       img.setAttribute('data-orig-src', orig);
       var cleaned = cleanAmazonImageUrl(orig);
-      if (cleaned && cleaned !== orig) {
-        img.setAttribute('src', cleaned);
-      }
+      if (cleaned && cleaned !== orig) img.setAttribute('src', cleaned);
     }
 
     var srcset = img.getAttribute('srcset');
     if (srcset) {
-      img.setAttribute('srcset', srcset.replace(/\._[a-z0-9,_]*_\./gi, '.'));
+      img.setAttribute('srcset', srcset.replace(/\._[A-Za-z0-9,_]+_\./g, '.'));
     }
 
-    // احتياط: إن فشل الرابط النظيف، جرّب نسخة SL1500
     img.addEventListener('error', function onErr() {
       img.removeEventListener('error', onErr);
       var d = img.getAttribute('data-orig-src') || '';
-      if (d) {
-        var hi = d.replace(/\._[a-z0-9,_]*_\./gi, '._SL1500_.');
-        if (hi && hi !== img.src) {
-          img.src = hi;
-        }
-      }
+      if (!d || !isAmazonImageUrl(d)) return;
+      var hi = d.replace(/\._[A-Za-z0-9,_]+_\./g, '._SL1500_.');
+      if (hi && hi !== img.src) img.src = hi;
     });
   }
 
-  // 2) تنظيف الصور + تحويل كل صورة إلى رابط الشراء
-  var imgs = container.querySelectorAll('img');
-  imgs.forEach(function (img) {
-    upgradeImage(img);
+  // 1) تنظيف كل الصور
+  container.querySelectorAll('img').forEach(upgradeImage);
 
-    var parentA = img.closest('a');
-    if (parentA) {
-      parentA.href = AMAZON_URL;
-      parentA.target = '_blank';
-      parentA.rel = 'nofollow sponsored noopener';
-    } else {
-      var a = document.createElement('a');
-      a.href = AMAZON_URL;
-      a.target = '_blank';
-      a.rel = 'nofollow sponsored noopener';
-      img.parentNode.insertBefore(a, img);
-      a.appendChild(img);
+  // 2) توحيد الروابط إلى أمازون وتغليف الصور
+  if (AMAZON_URL) {
+    container.querySelectorAll('img').forEach(function (img) {
+      var parentA = img.closest('a');
+      if (parentA) {
+        parentA.href = AMAZON_URL;
+        parentA.target = '_blank';
+        parentA.rel = 'nofollow sponsored noopener';
+      } else {
+        var a = document.createElement('a');
+        a.href = AMAZON_URL;
+        a.target = '_blank';
+        a.rel = 'nofollow sponsored noopener';
+        img.parentNode.insertBefore(a, img);
+        a.appendChild(img);
+      }
+    });
+
+    container.querySelectorAll('a').forEach(function (link) {
+      link.href = AMAZON_URL;
+      link.target = '_blank';
+      link.rel = 'nofollow sponsored noopener';
+    });
+  }
+
+  // 3) التتبع والعداد
+  var trackDisabled = !TRACK_BASE || TRACK_BASE.indexOf('YOUR_SUBDOMAIN') !== -1;
+  if (trackDisabled || !AMAZON_URL) return;
+
+  function uuid() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+      var r = Math.random() * 16 | 0;
+      var v = c === 'x' ? r : (r & 0x3 | 0x8);
+      return v.toString(16);
+    });
+  }
+
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+    sget: function (k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
+    sset: function (k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+  };
+
+  var visitorId = store.get('visitor_id');
+  if (!visitorId) { visitorId = uuid(); store.set('visitor_id', visitorId); }
+
+  var firstSeen = store.get('first_seen');
+  if (!firstSeen) { firstSeen = new Date().toISOString(); store.set('first_seen', firstSeen); }
+
+  var visits = parseInt(store.get('visits') || '0', 10) + 1;
+  store.set('visits', String(visits));
+
+  var sessionId = store.sget('session_id');
+  if (!sessionId) { sessionId = uuid(); store.sset('session_id', sessionId); }
+
+  var pagesViewed = parseInt(store.sget('pages_viewed') || '0', 10) + 1;
+  store.sset('pages_viewed', String(pagesViewed));
+
+  function getUtm() {
+    var out = {};
+    try {
+      var p = new URLSearchParams(location.search);
+      ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','ref','fbclid','gclid'].forEach(function (k) {
+        if (p.get(k)) out[k] = p.get(k);
+      });
+    } catch (e) {}
+    return out;
+  }
+
+  var pageInfo = {
+    asin: ASIN,
+    product_title: PRODUCT_TITLE,
+    page_url: location.href,
+    page_title: document.title,
+    referrer: document.referrer || '',
+    language: navigator.language || '',
+    languages: (navigator.languages || []).slice(0, 5).join(','),
+    timezone: '',
+    screen: (screen.width + 'x' + screen.height),
+    pixel_ratio: window.devicePixelRatio || 1,
+    viewport: (window.innerWidth + 'x' + window.innerHeight),
+    device_memory: navigator.deviceMemory || null,
+    cpu_cores: navigator.hardwareConcurrency || null,
+    touch_points: navigator.maxTouchPoints || 0,
+    connection: (navigator.connection && navigator.connection.effectiveType) || '',
+    ua: navigator.userAgent || '',
+    ua_mobile: (navigator.userAgentData && navigator.userAgentData.mobile) || /Mobi|Android/i.test(navigator.userAgent),
+    ua_platform: (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '',
+    utm: getUtm(),
+    visitor_id: visitorId,
+    first_seen: firstSeen,
+    visits: visits,
+    session_id: sessionId,
+    pages_viewed: pagesViewed,
+    ts_client: new Date().toISOString()
+  };
+
+  try {
+    pageInfo.timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+  } catch (e) {}
+
+  function sendTrack(payload) {
+    var url = TRACK_BASE + '/track';
+    var body = JSON.stringify(payload);
+
+    try {
+      if (navigator.sendBeacon) {
+        var blob = new Blob([body], { type: 'text/plain;charset=UTF-8' });
+        if (navigator.sendBeacon(url, blob)) return;
+      }
+    } catch (e) {}
+
+    try {
+      fetch(url, {
+        method: 'POST',
+        mode: 'no-cors',
+        keepalive: true,
+        headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+        body: body
+      });
+    } catch (e) {}
+  }
+
+  function classifyClick(a, target) {
+    if (a.closest('.top-buy-wrap')) return 'top_button';
+    if (a.classList.contains('btn-amazon')) return 'bottom_button';
+    if (a.querySelector('img') || (target && target.tagName === 'IMG')) return 'image';
+    return 'text_link';
+  }
+
+  function trackClick(source) {
+    var payload = Object.assign({}, pageInfo, {
+      event: 'click',
+      source: source,
+      target_url: AMAZON_URL,
+      ts_click: new Date().toISOString()
+    });
+    sendTrack(payload);
+  }
+
+  container.addEventListener('click', function (e) {
+    var target = e.target;
+    var a = target && target.closest ? target.closest('a') : null;
+    if (!a || !container.contains(a)) return;
+    trackClick(classifyClick(a, target));
+    // لا نمنع الانتقال الافتراضي إلى أمازون
+  }, true);
+
+  container.addEventListener('auxclick', function (e) {
+    if (e.button !== 1) return; // الزر الأوسط
+    var target = e.target;
+    var a = target && target.closest ? target.closest('a') : null;
+    if (!a || !container.contains(a)) return;
+    trackClick(classifyClick(a, target) + '_aux');
+  }, true);
+
+  // 4) العداد المرئي (اختياري)
+  if (SHOW_COUNTER && ASIN) {
+    var el = document.getElementById('click-counter');
+    if (el) {
+      setTimeout(function () {
+        fetch(TRACK_BASE + '/count?asin=' + encodeURIComponent(ASIN), { cache: 'no-store' })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (data) {
+            if (!data || typeof data.total !== 'number') return;
+            el.textContent = '👆 عدد النقرات المسجلة على روابط هذا المنتج: ' + data.total
+              + (typeof data.unique === 'number' ? ' (زوار مختلفون: ' + data.unique + ')' : '');
+            el.hidden = false;
+          })
+          .catch(function () {});
+      }, 700);
     }
-  });
-
-  // 3) تحويل جميع الروابط النصية/الأزرار داخل الصفحة إلى رابط أمازون نفسه
-  container.querySelectorAll('a').forEach(function (link) {
-    link.href = AMAZON_URL;
-    link.target = '_blank';
-    link.rel = 'nofollow sponsored noopener';
-  });
+  }
 })();
 </script>
 </body>
