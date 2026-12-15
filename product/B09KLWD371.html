@@ -30,13 +30,39 @@
   }
   .byline { color: #007185; font-size: .95rem; margin-bottom: 10px; }
 
+  /* ===== شريط الزر العلوي (أعلى الصورة) ===== */
+  .top-buy-wrap {
+    margin: 14px 0 6px;
+  }
+
+  /* ===== معرض الصور (أوضح وأكبر) ===== */
   .images {
-    display: flex; gap: 10px; overflow-x: auto;
-    margin: 16px 0; padding-bottom: 6px;
+    display: flex; gap: 12px; overflow-x: auto;
+    margin: 16px 0; padding-bottom: 8px;
+    align-items: center;
+  }
+  .images a {
+    display: inline-flex;
+    flex: 0 0 auto;
+    text-decoration: none;
+    cursor: pointer;
   }
   .images img {
-    height: 130px; border-radius: 8px;
-    background: #fafafa; border: 1px solid #eee; padding: 4px;
+    height: 200px;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    border-radius: 10px;
+    background: #fff;
+    border: 1px solid #e6e6e6;
+    padding: 6px;
+    cursor: pointer;
+    flex: 0 0 auto;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .images img:hover {
+    transform: scale(1.02);
+    box-shadow: 0 4px 12px rgba(0,0,0,.08);
   }
 
   .price-block {
@@ -90,6 +116,7 @@
     text-decoration: none; padding: 14px 20px;
     border-radius: 30px; border: 1px solid #f7c800;
     font-size: 1.05rem; transition: background .2s;
+    cursor: pointer;
   }
   .btn-amazon:hover { background: #f7ca00; }
 
@@ -116,11 +143,14 @@
     .container { padding: 18px; }
     h1 { font-size: 1.2rem; }
     .specs { grid-template-columns: 1fr; }
+    .images img { height: 150px; }
   }
 </style>
 </head>
 <body>
-<div class="container">
+
+<!-- رابط أمازون يُقرأ بأمان عبر data-amazon-url لتفادي مشكلة &amp; -->
+<div class="container" data-amazon-url="https://www.amazon.eg/dp/B09KLWD371?linkCode=ll2&amp;tag=reels0f9-21&amp;linkId=b866dfcefd9fb9f16d2f111f37aeb825&amp;ref_=as_li_ss_tl">
 
   <div class="breadcrumb">التجميل › العناية بالشعر › أقنعة الشعر</div>
 
@@ -129,18 +159,30 @@
   <div class="byline">قم بزيارة متجر رو افريكان</div>
   
 
+  <!-- ===== الزر الأصفر العلوي (أعلى الصورة) ===== -->
+  
+    <div class="top-buy-wrap">
+      <a href="https://www.amazon.eg/dp/B09KLWD371?linkCode=ll2&amp;tag=reels0f9-21&amp;linkId=b866dfcefd9fb9f16d2f111f37aeb825&amp;ref_=as_li_ss_tl"
+         class="btn-amazon"
+         target="_blank"
+         rel="nofollow sponsored noopener">
+        اضغط للشراء أو لمشاهدة بيانات المنتج المحدَّثة
+      </a>
+    </div>
+  
+
   
     <div class="images">
       
-        <img src="https://m.media-amazon.com/images/I/21WwyiutExL._AC_US40_.jpg" alt="ماسك من رو أفريكان للشعر المصبوغ وعالي المسامية يوفر ترطيب عميق وإصلاح للشعر التالف، يحتوي على زبدة الشيا الطبيعية، خالٍ من الكبريتات والبارابين" loading="lazy">
+        <img src="https://m.media-amazon.com/images/I/21WwyiutExL._AC_US40_.jpg" alt="ماسك من رو أفريكان للشعر المصبوغ وعالي المسامية يوفر ترطيب عميق وإصلاح للشعر التالف، يحتوي على زبدة الشيا الطبيعية، خالٍ من الكبريتات والبارابين" loading="eager">
       
-        <img src="https://m.media-amazon.com/images/I/41RYDTicIEL._AC_US40_.jpg" alt="ماسك من رو أفريكان للشعر المصبوغ وعالي المسامية يوفر ترطيب عميق وإصلاح للشعر التالف، يحتوي على زبدة الشيا الطبيعية، خالٍ من الكبريتات والبارابين" loading="lazy">
+        <img src="https://m.media-amazon.com/images/I/41RYDTicIEL._AC_US40_.jpg" alt="ماسك من رو أفريكان للشعر المصبوغ وعالي المسامية يوفر ترطيب عميق وإصلاح للشعر التالف، يحتوي على زبدة الشيا الطبيعية، خالٍ من الكبريتات والبارابين" loading="eager">
       
-        <img src="https://m.media-amazon.com/images/I/41E1VPCVCPL._AC_US40_.jpg" alt="ماسك من رو أفريكان للشعر المصبوغ وعالي المسامية يوفر ترطيب عميق وإصلاح للشعر التالف، يحتوي على زبدة الشيا الطبيعية، خالٍ من الكبريتات والبارابين" loading="lazy">
+        <img src="https://m.media-amazon.com/images/I/41E1VPCVCPL._AC_US40_.jpg" alt="ماسك من رو أفريكان للشعر المصبوغ وعالي المسامية يوفر ترطيب عميق وإصلاح للشعر التالف، يحتوي على زبدة الشيا الطبيعية، خالٍ من الكبريتات والبارابين" loading="eager">
       
-        <img src="https://m.media-amazon.com/images/I/41hrfSGErjL._AC_US40_.jpg" alt="ماسك من رو أفريكان للشعر المصبوغ وعالي المسامية يوفر ترطيب عميق وإصلاح للشعر التالف، يحتوي على زبدة الشيا الطبيعية، خالٍ من الكبريتات والبارابين" loading="lazy">
+        <img src="https://m.media-amazon.com/images/I/41hrfSGErjL._AC_US40_.jpg" alt="ماسك من رو أفريكان للشعر المصبوغ وعالي المسامية يوفر ترطيب عميق وإصلاح للشعر التالف، يحتوي على زبدة الشيا الطبيعية، خالٍ من الكبريتات والبارابين" loading="eager">
       
-        <img src="https://m.media-amazon.com/images/I/41j4muC3lzL._AC_US40_.jpg" alt="ماسك من رو أفريكان للشعر المصبوغ وعالي المسامية يوفر ترطيب عميق وإصلاح للشعر التالف، يحتوي على زبدة الشيا الطبيعية، خالٍ من الكبريتات والبارابين" loading="lazy">
+        <img src="https://m.media-amazon.com/images/I/41j4muC3lzL._AC_US40_.jpg" alt="ماسك من رو أفريكان للشعر المصبوغ وعالي المسامية يوفر ترطيب عميق وإصلاح للشعر التالف، يحتوي على زبدة الشيا الطبيعية، خالٍ من الكبريتات والبارابين" loading="eager">
       
     </div>
   
@@ -189,6 +231,7 @@
     🕒 آخر تحديث لهذا المنتج: <strong>2026-12-14 22:53</strong>
   </p>
 
+  <!-- ============ الزر السفلي (كما هو) ============ -->
   
     <a href="https://www.amazon.eg/dp/B09KLWD371?linkCode=ll2&amp;tag=reels0f9-21&amp;linkId=b866dfcefd9fb9f16d2f111f37aeb825&amp;ref_=as_li_ss_tl"
        class="btn-amazon"
@@ -210,5 +253,83 @@
   </div>
 
 </div>
+
+<script>
+(function () {
+  var container = document.querySelector('.container');
+  if (!container) return;
+
+  var AMAZON_URL = container.getAttribute('data-amazon-url') || '';
+  if (!AMAZON_URL) return;
+
+  // 1) حذف محددات المقاس من روابط صور أمازون للحصول على أعلى دقة
+  function cleanAmazonImageUrl(url) {
+    if (!url) return url;
+    var prev = '';
+    var cleaned = url;
+    // إزالة أي مقاطع مثل ._AC_SL1500_. أو ._SS40_. أو ._SR300,300_. (قد تتكرر)
+    while (cleaned !== prev) {
+      prev = cleaned;
+      cleaned = cleaned.replace(/\._[a-z0-9,_]*_\./gi, '.');
+    }
+    return cleaned;
+  }
+
+  function upgradeImage(img) {
+    var orig = img.getAttribute('src') || '';
+    if (orig) {
+      img.setAttribute('data-orig-src', orig);
+      var cleaned = cleanAmazonImageUrl(orig);
+      if (cleaned && cleaned !== orig) {
+        img.setAttribute('src', cleaned);
+      }
+    }
+
+    var srcset = img.getAttribute('srcset');
+    if (srcset) {
+      img.setAttribute('srcset', srcset.replace(/\._[a-z0-9,_]*_\./gi, '.'));
+    }
+
+    // احتياط: إن فشل الرابط النظيف، جرّب نسخة SL1500
+    img.addEventListener('error', function onErr() {
+      img.removeEventListener('error', onErr);
+      var d = img.getAttribute('data-orig-src') || '';
+      if (d) {
+        var hi = d.replace(/\._[a-z0-9,_]*_\./gi, '._SL1500_.');
+        if (hi && hi !== img.src) {
+          img.src = hi;
+        }
+      }
+    });
+  }
+
+  // 2) تنظيف الصور + تحويل كل صورة إلى رابط الشراء
+  var imgs = container.querySelectorAll('img');
+  imgs.forEach(function (img) {
+    upgradeImage(img);
+
+    var parentA = img.closest('a');
+    if (parentA) {
+      parentA.href = AMAZON_URL;
+      parentA.target = '_blank';
+      parentA.rel = 'nofollow sponsored noopener';
+    } else {
+      var a = document.createElement('a');
+      a.href = AMAZON_URL;
+      a.target = '_blank';
+      a.rel = 'nofollow sponsored noopener';
+      img.parentNode.insertBefore(a, img);
+      a.appendChild(img);
+    }
+  });
+
+  // 3) تحويل جميع الروابط النصية/الأزرار داخل الصفحة إلى رابط أمازون نفسه
+  container.querySelectorAll('a').forEach(function (link) {
+    link.href = AMAZON_URL;
+    link.target = '_blank';
+    link.rel = 'nofollow sponsored noopener';
+  });
+})();
+</script>
 </body>
 </html>
