@@ -30,13 +30,45 @@
   }
   .byline { color: #007185; font-size: .95rem; margin-bottom: 10px; }
 
+  .top-buy-wrap { margin: 14px 0 6px; }
+
+  .click-counter {
+    margin-top: 8px;
+    text-align: center;
+    font-size: .85rem;
+    color: #555;
+    background: #f8f9fa;
+    padding: 6px 10px;
+    border-radius: 6px;
+  }
+
   .images {
-    display: flex; gap: 10px; overflow-x: auto;
-    margin: 16px 0; padding-bottom: 6px;
+    display: flex; gap: 12px; overflow-x: auto;
+    margin: 16px 0; padding-bottom: 8px;
+    align-items: center;
+  }
+  .images a {
+    display: inline-flex;
+    flex: 0 0 auto;
+    text-decoration: none;
+    cursor: pointer;
   }
   .images img {
-    height: 130px; border-radius: 8px;
-    background: #fafafa; border: 1px solid #eee; padding: 4px;
+    height: 200px;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    border-radius: 10px;
+    background: #fff;
+    border: 1px solid #e6e6e6;
+    padding: 6px;
+    cursor: pointer;
+    flex: 0 0 auto;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .images img:hover {
+    transform: scale(1.02);
+    box-shadow: 0 4px 12px rgba(0,0,0,.08);
   }
 
   .price-block {
@@ -76,7 +108,6 @@
   .specs div { padding: 6px 0; border-bottom: 1px dashed #eee; }
   .specs strong { color: #555; }
 
-  /* ========== تاريخ التحديث + الزر ========== */
   .last-updated {
     margin: 26px 0 12px; font-size: .95rem; color: #4a3a00;
     background: #fffbea; border-inline-start: 4px solid #ffb700;
@@ -90,6 +121,7 @@
     text-decoration: none; padding: 14px 20px;
     border-radius: 30px; border: 1px solid #f7c800;
     font-size: 1.05rem; transition: background .2s;
+    cursor: pointer;
   }
   .btn-amazon:hover { background: #f7ca00; }
 
@@ -116,13 +148,18 @@
     .container { padding: 18px; }
     h1 { font-size: 1.2rem; }
     .specs { grid-template-columns: 1fr; }
+    .images img { height: 150px; }
   }
 </style>
 </head>
 <body>
-<div class="container">
 
-  
+<div class="container"
+     data-amazon-url="https://www.amazon.eg/dp/B0GYN9CXS4?linkCode=ll2&amp;tag=reels0f9-21&amp;linkId=4459388b9022d2b1bc6fb22ed5b23221&amp;ref_=as_li_ss_tl"
+     data-asin="B0GYN9CXS4"
+     data-track-base="https://ishoping-tracker.misconceptions-and-key-moments.workers.dev">
+
+  <div class="breadcrumb">المنزل والمطبخ › الأجهزة المنزلية › أجهزة صغيرة › خلاطات ومحضرات الطعام › محضرات الطعام › محضرات ومقطعات طعام صغيرة</div>
 
   <h1>مفرمة كهربائية للحوم والخضروات, سعة 3 لتر, من الستانلس ستيل, مع غطاء شفاف وشفرات ٤ سلاح</h1>
 
@@ -130,24 +167,36 @@
   
 
   
+    <div class="top-buy-wrap">
+      <a href="https://www.amazon.eg/dp/B0GYN9CXS4?linkCode=ll2&amp;tag=reels0f9-21&amp;linkId=4459388b9022d2b1bc6fb22ed5b23221&amp;ref_=as_li_ss_tl"
+         class="btn-amazon"
+         target="_blank"
+         rel="nofollow sponsored noopener">
+        اضغط للشراء أو لمشاهدة بيانات المنتج المحدَّثة
+      </a>
+      <div class="click-counter" id="click-counter" hidden></div>
+    </div>
+  
+
+  
     <div class="images">
       
-        <img src="https://m.media-amazon.com/images/I/413+dER0gtL._AC_US40_.jpg" alt="مفرمة كهربائية للحوم والخضروات, سعة 3 لتر, من الستانلس ستيل, مع غطاء شفاف وشفرات ٤ سلاح" loading="lazy">
+        <img src="https://m.media-amazon.com/images/I/413+dER0gtL._AC_US40_.jpg" alt="مفرمة كهربائية للحوم والخضروات, سعة 3 لتر, من الستانلس ستيل, مع غطاء شفاف وشفرات ٤ سلاح" loading="eager">
       
-        <img src="https://m.media-amazon.com/images/I/41+VAhF6akL._AC_US40_.jpg" alt="مفرمة كهربائية للحوم والخضروات, سعة 3 لتر, من الستانلس ستيل, مع غطاء شفاف وشفرات ٤ سلاح" loading="lazy">
+        <img src="https://m.media-amazon.com/images/I/51lGOCnHfML._AC_US40_.jpg" alt="مفرمة كهربائية للحوم والخضروات, سعة 3 لتر, من الستانلس ستيل, مع غطاء شفاف وشفرات ٤ سلاح" loading="eager">
       
-        <img src="https://m.media-amazon.com/images/I/41cIxo+PRSL._AC_US40_.jpg" alt="مفرمة كهربائية للحوم والخضروات, سعة 3 لتر, من الستانلس ستيل, مع غطاء شفاف وشفرات ٤ سلاح" loading="lazy">
+        <img src="https://m.media-amazon.com/images/I/41+VAhF6akL._AC_US40_.jpg" alt="مفرمة كهربائية للحوم والخضروات, سعة 3 لتر, من الستانلس ستيل, مع غطاء شفاف وشفرات ٤ سلاح" loading="eager">
       
-        <img src="https://m.media-amazon.com/images/I/41SIB7klHoL._AC_US40_.jpg" alt="مفرمة كهربائية للحوم والخضروات, سعة 3 لتر, من الستانلس ستيل, مع غطاء شفاف وشفرات ٤ سلاح" loading="lazy">
+        <img src="https://m.media-amazon.com/images/I/41cIxo+PRSL._AC_US40_.jpg" alt="مفرمة كهربائية للحوم والخضروات, سعة 3 لتر, من الستانلس ستيل, مع غطاء شفاف وشفرات ٤ سلاح" loading="eager">
       
-        <img src="https://m.media-amazon.com/images/I/31g8voJN6JL._AC_US40_.jpg" alt="مفرمة كهربائية للحوم والخضروات, سعة 3 لتر, من الستانلس ستيل, مع غطاء شفاف وشفرات ٤ سلاح" loading="lazy">
+        <img src="https://m.media-amazon.com/images/I/41SIB7klHoL._AC_US40_.jpg" alt="مفرمة كهربائية للحوم والخضروات, سعة 3 لتر, من الستانلس ستيل, مع غطاء شفاف وشفرات ٤ سلاح" loading="eager">
       
     </div>
   
 
   <div class="price-block">
     
-      <span class="price">499</span>
+      <span class="price">جنيه 499 .00</span>
       
       
     
@@ -155,7 +204,7 @@
 
   
 
-  
+  <div class="rating">⭐ 2.6 من 5 نجوم (16)</div>
   <div class="availability">✔ متوفر</div>
 
   
@@ -173,22 +222,21 @@
   
     <div class="section-title">تفاصيل إضافية</div>
     <div class="specs">
-      <div><strong>التوصيل:</strong> توصيل مجاني السبت، 26 سبتمبر | السبت، 26 سبتمبر | أو توصيل أسرع يوم واحد غداً 1 م. قم بالطلب خلال 4 ساعات 23 دقائق | 4 ساعات 23 دقائق</div>
+      <div><strong>التوصيل:</strong> توصيل مجاني الأربعاء، 23 ديسمبر | الأربعاء، 23 ديسمبر | أو توصيل أسرع اليوم 11 م. قم بالطلب خلال 3 ساعات 16 دقائق | 3 ساعات 16 دقائق</div>
       <div><strong>البائع:</strong> karma center</div>
       <div><strong>الإرجاع:</strong> 15 يوم للإرجاع</div>
-      <div><strong>الوزن:</strong> 999 غرام</div>
+      <div><strong>الوزن:</strong> 999 غ</div>
       <div><strong>الأبعاد:</strong> 25العمق x 25العرض x 28الارتفاع سم</div>
       
     </div>
   
 
-  <!-- ============ تاريخ التحديث ============ -->
   <p class="last-updated">
-    🕒 آخر تحديث لهذا المنتج: <strong>2026-10-19 21:09</strong>
+    🕒 آخر تحديث لهذا المنتج: <strong>2026-12-21 14:09</strong>
   </p>
 
   
-    <a href="https://www.amazon.eg/dp/B0GYN9CXS4?tag=reels0f9-21"
+    <a href="https://www.amazon.eg/dp/B0GYN9CXS4?linkCode=ll2&amp;tag=reels0f9-21&amp;linkId=4459388b9022d2b1bc6fb22ed5b23221&amp;ref_=as_li_ss_tl"
        class="btn-amazon"
        target="_blank"
        rel="nofollow sponsored noopener">
@@ -199,14 +247,243 @@
       <span class="lbl">هذا الزر يفيدك في أمرين:</span><br>
       ① شراء المنتج من أمازون عبر رابط الأفليت.<br>
       ② مشاهدة أحدث بيانات وسعر لهذا المنتج
-      (آخر تحديث: <strong>2026-10-19 21:09</strong>).
+      (آخر تحديث: <strong>2026-12-21 14:09</strong>).
     </p>
   
 
   <div class="meta-footer">
-    ASIN: B0GYN9CXS4 — آخر تحديث: 2026-10-19 21:09
+    ASIN: B0GYN9CXS4 — آخر تحديث: 2026-12-21 14:09
   </div>
 
 </div>
+
+<script>
+(function () {
+  var container = document.querySelector('.container');
+  if (!container) return;
+
+  var AMAZON_URL = container.getAttribute('data-amazon-url') || '';
+  var ASIN = container.getAttribute('data-asin') || '';
+  var TRACK_BASE = (container.getAttribute('data-track-base') || '').replace(/\/+$/, '');
+  var SHOW_COUNTER = true;
+
+  var h1 = document.querySelector('h1');
+  var PRODUCT_TITLE = h1 ? h1.textContent.trim() : '';
+
+  function isAmazonImageUrl(url) {
+    return /^https?:\/\/[^\/]*(media-amazon\.com|ssl-images-amazon\.com|images-amazon\.com|images\.amazon\.com)/i.test(url || '');
+  }
+
+  function cleanAmazonImageUrl(url) {
+    if (!url || !isAmazonImageUrl(url)) return url;
+    var prev = '';
+    var cleaned = url;
+    while (cleaned !== prev) {
+      prev = cleaned;
+      cleaned = cleaned.replace(/\._[A-Za-z0-9,_]+_\./g, '.');
+    }
+    return cleaned;
+  }
+
+  function upgradeImage(img) {
+    var orig = img.getAttribute('src') || '';
+    if (orig) {
+      img.setAttribute('data-orig-src', orig);
+      var cleaned = cleanAmazonImageUrl(orig);
+      if (cleaned && cleaned !== orig) img.setAttribute('src', cleaned);
+    }
+
+    var srcset = img.getAttribute('srcset');
+    if (srcset) {
+      img.setAttribute('srcset', srcset.replace(/\._[A-Za-z0-9,_]+_\./g, '.'));
+    }
+
+    img.addEventListener('error', function onErr() {
+      img.removeEventListener('error', onErr);
+      var d = img.getAttribute('data-orig-src') || '';
+      if (!d || !isAmazonImageUrl(d)) return;
+      var hi = d.replace(/\._[A-Za-z0-9,_]+_\./g, '._SL1500_.');
+      if (hi && hi !== img.src) img.src = hi;
+    });
+  }
+
+  container.querySelectorAll('img').forEach(upgradeImage);
+
+  if (AMAZON_URL) {
+    container.querySelectorAll('img').forEach(function (img) {
+      var parentA = img.closest('a');
+      if (parentA) {
+        parentA.href = AMAZON_URL;
+        parentA.target = '_blank';
+        parentA.rel = 'nofollow sponsored noopener';
+      } else {
+        var a = document.createElement('a');
+        a.href = AMAZON_URL;
+        a.target = '_blank';
+        a.rel = 'nofollow sponsored noopener';
+        img.parentNode.insertBefore(a, img);
+        a.appendChild(img);
+      }
+    });
+
+    container.querySelectorAll('a').forEach(function (link) {
+      link.href = AMAZON_URL;
+      link.target = '_blank';
+      link.rel = 'nofollow sponsored noopener';
+    });
+  }
+
+  var trackDisabled = !TRACK_BASE || TRACK_BASE.indexOf('YOUR_SUBDOMAIN') !== -1;
+  if (trackDisabled || !AMAZON_URL) return;
+
+  function uuid() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+      var r = Math.random() * 16 | 0;
+      var v = c === 'x' ? r : (r & 0x3 | 0x8);
+      return v.toString(16);
+    });
+  }
+
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+    sget: function (k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
+    sset: function (k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+  };
+
+  var visitorId = store.get('visitor_id');
+  if (!visitorId) { visitorId = uuid(); store.set('visitor_id', visitorId); }
+
+  var firstSeen = store.get('first_seen');
+  if (!firstSeen) { firstSeen = new Date().toISOString(); store.set('first_seen', firstSeen); }
+
+  var visits = parseInt(store.get('visits') || '0', 10) + 1;
+  store.set('visits', String(visits));
+
+  var sessionId = store.sget('session_id');
+  if (!sessionId) { sessionId = uuid(); store.sset('session_id', sessionId); }
+
+  var pagesViewed = parseInt(store.sget('pages_viewed') || '0', 10) + 1;
+  store.sset('pages_viewed', String(pagesViewed));
+
+  function getUtm() {
+    var out = {};
+    try {
+      var p = new URLSearchParams(location.search);
+      ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','ref','fbclid','gclid'].forEach(function (k) {
+        if (p.get(k)) out[k] = p.get(k);
+      });
+    } catch (e) {}
+    return out;
+  }
+
+  var pageInfo = {
+    asin: ASIN,
+    product_title: PRODUCT_TITLE,
+    page_url: location.href,
+    page_title: document.title,
+    referrer: document.referrer || '',
+    language: navigator.language || '',
+    languages: (navigator.languages || []).slice(0, 5).join(','),
+    timezone: '',
+    screen: (screen.width + 'x' + screen.height),
+    pixel_ratio: window.devicePixelRatio || 1,
+    viewport: (window.innerWidth + 'x' + window.innerHeight),
+    device_memory: navigator.deviceMemory || null,
+    cpu_cores: navigator.hardwareConcurrency || null,
+    touch_points: navigator.maxTouchPoints || 0,
+    connection: (navigator.connection && navigator.connection.effectiveType) || '',
+    ua: navigator.userAgent || '',
+    ua_mobile: (navigator.userAgentData && navigator.userAgentData.mobile) || /Mobi|Android/i.test(navigator.userAgent),
+    ua_platform: (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '',
+    utm: getUtm(),
+    visitor_id: visitorId,
+    first_seen: firstSeen,
+    visits: visits,
+    session_id: sessionId,
+    pages_viewed: pagesViewed,
+    ts_client: new Date().toISOString()
+  };
+
+  try {
+    pageInfo.timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+  } catch (e) {}
+
+  function sendTrack(payload) {
+    var url = TRACK_BASE + '/track';
+    var body = JSON.stringify(payload);
+
+    try {
+      fetch(url, {
+        method: 'POST',
+        mode: 'cors',
+        credentials: 'omit',
+        keepalive: true,
+        headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+        body: body
+      }).catch(function () {});
+      return;
+    } catch (e) {}
+
+    try {
+      if (navigator.sendBeacon) {
+        var params = new URLSearchParams();
+        params.append('data', body);
+        navigator.sendBeacon(url, params);
+      }
+    } catch (e) {}
+  }
+
+  function classifyClick(a, target) {
+    if (a.closest('.top-buy-wrap')) return 'top_button';
+    if (a.classList.contains('btn-amazon')) return 'bottom_button';
+    if (a.querySelector('img') || (target && target.tagName === 'IMG')) return 'image';
+    return 'text_link';
+  }
+
+  function trackClick(source) {
+    var payload = Object.assign({}, pageInfo, {
+      event: 'click',
+      source: source,
+      target_url: AMAZON_URL,
+      ts_click: new Date().toISOString()
+    });
+    sendTrack(payload);
+  }
+
+  container.addEventListener('click', function (e) {
+    var target = e.target;
+    var a = target && target.closest ? target.closest('a') : null;
+    if (!a || !container.contains(a)) return;
+    trackClick(classifyClick(a, target));
+  }, true);
+
+  container.addEventListener('auxclick', function (e) {
+    if (e.button !== 1) return;
+    var target = e.target;
+    var a = target && target.closest ? target.closest('a') : null;
+    if (!a || !container.contains(a)) return;
+    trackClick(classifyClick(a, target) + '_aux');
+  }, true);
+
+  if (SHOW_COUNTER && ASIN) {
+    var el = document.getElementById('click-counter');
+    if (el) {
+      setTimeout(function () {
+        fetch(TRACK_BASE + '/count?asin=' + encodeURIComponent(ASIN) + '&_t=' + Date.now(), { cache: 'no-store' })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (data) {
+            if (!data || typeof data.total !== 'number') return;
+            el.textContent = '👆 عدد النقرات المسجلة على روابط هذا المنتج: ' + data.total
+              + (typeof data.unique === 'number' ? ' (زوار مختلفون: ' + data.unique + ')' : '');
+            el.hidden = false;
+          })
+          .catch(function () {});
+      }, 700);
+    }
+  }
+})();
+</script>
 </body>
 </html>
