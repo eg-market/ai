@@ -23,13 +23,7 @@
     box-shadow: 0 2px 14px rgba(0,0,0,.06);
   }
 
-  h1 { font-size: 1.5rem; margin: 0 0 10px; color: #111; }
-
-  .breadcrumb {
-    color: #565959; font-size: .85rem; margin-bottom: 14px;
-    padding-bottom: 10px; border-bottom: 1px dashed #eee;
-  }
-  .byline { color: #007185; font-size: .95rem; margin-bottom: 10px; }
+  h1 { font-size: 1.5rem; margin: 0 0 12px; color: #111; }
 
   /* ===== نموذج البريد / الواتساب (أعلى الصفحة) ===== */
   .lead-box {
@@ -170,14 +164,19 @@
   }
   .price {
     font-size: 1.6rem; font-weight: 800; color: #b12704;
+    display: inline-flex; align-items: baseline; gap: 6px;
+    direction: ltr; unicode-bidi: isolate;
   }
   .price-original {
     font-size: 1rem; color: #777; text-decoration: line-through;
     margin-inline-start: 12px;
+    display: inline-flex; align-items: baseline; gap: 4px;
+    direction: ltr; unicode-bidi: isolate;
   }
   .discount {
     background: #b12704; color: #fff; padding: 3px 9px;
     border-radius: 6px; font-size: .9rem; margin-inline-start: 8px;
+    direction: ltr; unicode-bidi: isolate; display: inline-block;
   }
   .rating { color: #e67e22; font-size: .95rem; margin: 8px 0; }
   .availability { color: #067d62; font-weight: 700; margin: 6px 0; }
@@ -278,12 +277,11 @@
      data-asin="B0HH934FF1"
      data-track-base="https://ishoping-tracker.misconceptions-and-key-moments.workers.dev">
 
-  <div class="breadcrumb">التجميل › الحمام والجسم › منظفات › غسول اليدين</div>
+  <!-- تم حذف سطر التصنيفات (breadcrumb) بناءً على الطلب -->
 
   <h1>ديفا ميني - غسول اليدين الرغوي، برائحة العلكة الفقاعية، 125 مل</h1>
 
-  <div class="byline">العلامة التجارية: Diva</div>
-  
+  <!-- تم حذف سطر دعوة زيارة متجر الصنف (byline/brand) بناءً على الطلب -->
 
   <!-- ===== نموذج الواتساب / البريد (في الأعلى) ===== -->
   <div class="lead-box">
@@ -454,13 +452,11 @@
   var h1 = document.querySelector('h1');
   var PRODUCT_TITLE = h1 ? h1.textContent.trim() : '';
 
-  /* ===== تطبيع السعر والخصم لمنع انعكاس الأرقام ===== */
+  /* ===== تطبيع السعر والخصم: إزالة المسافة حول النقطة دون قلب الجزأين ===== */
   function normalizePriceNode(el) {
     if (!el) return;
     var raw = (el.textContent || '').replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, '').trim();
     if (!raw) return;
-
-    // إذا كان السعر غير متاح لا نلمسه
     if (raw.indexOf('غير متاح') !== -1) return;
 
     // إصلاح الخصم مثل "% 13-" إلى "-13%"
@@ -483,23 +479,13 @@
     var currency = currencyMatch ? currencyMatch[0] : '';
     var withoutCur = currency ? raw.replace(currency, '').trim() : raw;
 
-    // إصلاح القلب العشري مع مسافة مثل "00. 60" أو "42. 237"
-    var numStr = withoutCur;
-    var swapMatch = withoutCur.match(/^(\d+)\s*[.,]\s+(\d+)$/);
-    if (swapMatch) {
-      numStr = swapMatch[2] + '.' + swapMatch[1];
-    } else {
-      var swapMatch2 = withoutCur.match(/^(\d+)\s+[.,]\s*(\d+)$/);
-      if (swapMatch2) {
-        numStr = swapMatch2[2] + '.' + swapMatch2[1];
-      } else {
-        numStr = withoutCur.replace(/\s*([.,])\s*/g, '$1');
-      }
-    }
+    // إزالة المسافات حول الفاصلة/النقطة فقط (60. 00 => 60.00)
+    // مع الحفاظ على ترتيب الجزء الصحيح أولاً ثم الكسر
+    var numStr = withoutCur.replace(/\s*([.,])\s*/g, '$1').trim();
 
     if (!numStr) return;
 
-    // إعادة بناء العنصر: الرقم LTR ثم العملة RTL داخل Flex اتجاهه LTR
+    // إعادة البناء: الرقم LTR ثم العملة على يمينه
     el.textContent = '';
     el.setAttribute('dir', 'ltr');
     el.style.display = 'inline-flex';
@@ -529,6 +515,7 @@
   container.querySelectorAll('.coupon strong').forEach(function (el) {
     var raw = (el.textContent || '').replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, '').trim();
     if (/^[\d.,\s]+$/.test(raw)) {
+      el.textContent = raw.replace(/\s*([.,])\s*/g, '$1').trim();
       el.setAttribute('dir', 'ltr');
       el.style.direction = 'ltr';
       el.style.unicodeBidi = 'isolate';
