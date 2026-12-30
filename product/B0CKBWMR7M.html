@@ -25,7 +25,6 @@
 
   h1 { font-size: 1.5rem; margin: 0 0 12px; color: #111; }
 
-  /* ===== نموذج البريد / الواتساب (أعلى الصفحة) ===== */
   .lead-box {
     background: #f0fdf4;
     border: 1px solid #86efac;
@@ -71,7 +70,6 @@
   .lead-msg.ok { color: #15803d; }
   .lead-msg.err { color: #b91c1c; }
 
-  /* ===== الإفصاح (أسفل الصفحة) ===== */
   .disclosure {
     background: #f8fafc;
     border: 1px solid #e2e8f0;
@@ -83,7 +81,6 @@
   }
   .disclosure strong { color: #0f172a; }
 
-  /* ===== شريط التنقل السفلي ===== */
   .bottom-nav {
     display: flex;
     justify-content: space-between;
@@ -116,7 +113,6 @@
   .btn-menu:hover { background: #cbd5e1; }
   .ltr-domain { direction: ltr; unicode-bidi: isolate; display: inline-block; }
 
-  /* ===== الأزرار والأسعار ===== */
   .top-buy-wrap { margin: 14px 0 6px; }
 
   .click-counter {
@@ -232,7 +228,6 @@
     font-size: .9rem; border: 1px dashed #e74c3c;
   }
 
-  /* ===== صفحة الفيسبوك ===== */
   .fb-cta {
     background: #eff6ff;
     border: 1px solid #bfdbfe;
@@ -275,15 +270,10 @@
 <div class="container"
      data-amazon-url="https://www.amazon.eg/dp/B0CKBWMR7M?linkCode=ll2&amp;tag=reels0f9-21&amp;linkId=0749c37de234231eff32bd6c9fb7ce32&amp;ref_=as_li_ss_tl"
      data-asin="B0CKBWMR7M"
-     data-track-base="https://ishopping-tracker.misconceptions-and-key-moments.workers.dev">
-
-  <!-- تم حذف سطر التصنيفات (breadcrumb) بناءً على الطلب -->
+     data-track-base="https://ishoping-tracker.misconceptions-and-key-moments.workers.dev">
 
   <h1>رأس دش من سبيسشوب بـ 5 أوضاع بلمسة نهائية مصقولة</h1>
 
-  <!-- تم حذف سطر دعوة زيارة متجر الصنف (byline/brand) بناءً على الطلب -->
-
-  <!-- ===== نموذج الواتساب / البريد (في الأعلى) ===== -->
   <div class="lead-box">
     <div class="section-title">🎁 تريد خصومات على أصناف مشابهة؟</div>
     <p>اترك رقم واتساب أو بريدك الإلكتروني ليصلك أقوى العروض والخصومات على منتجات مشابهة لما تشاهده.</p>
@@ -392,7 +382,6 @@
     </p>
   
 
-  <!-- ===== دعوة صفحة الفيسبوك ===== -->
   <div class="fb-cta">
     <p>📣 لمتابعة أحدث العروض اليومية، اشترك في صفحتنا على فيسبوك:</p>
     <a id="btn-facebook"
@@ -405,7 +394,6 @@
     </a>
   </div>
 
-  <!-- ===== شريط التنقل السفلي: الرئيسية والقائمة ===== -->
   <div class="bottom-nav">
     <a id="btn-home"
        class="btn-home no-affiliate"
@@ -421,7 +409,6 @@
     </a>
   </div>
 
-  <!-- ===== الإفصاح والخصوصية (في الأسفل) ===== -->
   <div class="disclosure">
     <strong>إفصاح العمولة:</strong> هذه الصفحة تحتوي روابط تسويقية (أفلييت) لموقع أمازون. بصفتنا شريكًا في برنامج أمازون للتسويق بالعمولة (Amazon Associates)، قد نحصل على عمولة من عمليات الشراء المؤهلة عبر هذه الروابط دون أي تكلفة إضافية عليك.<br>
     <strong>تنويه الخصوصية:</strong> نجمع بعض البيانات التقنية (مثل عنوان IP، نوع المتصفح والجهاز، الصفحة المرجعية، ومعاملات الإحالة UTM/fbclid) لأغراض إحصائية وتحسين تجربة التصفح فقط، ولا نبيعها لأي طرف ثالث.
@@ -456,14 +443,12 @@
   var h1 = document.querySelector('h1');
   var PRODUCT_TITLE = h1 ? h1.textContent.trim() : '';
 
-  /* ===== تطبيع السعر والخصم: إزالة المسافة حول النقطة دون قلب الجزأين ===== */
   function normalizePriceNode(el) {
     if (!el) return;
     var raw = (el.textContent || '').replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, '').trim();
     if (!raw) return;
     if (raw.indexOf('غير متاح') !== -1) return;
 
-    // إصلاح الخصم مثل "% 13-" إلى "-13%"
     if (el.classList.contains('discount')) {
       var digits = raw.replace(/[^0-9.,]/g, '');
       var isNeg = /-|−/.test(raw);
@@ -478,18 +463,14 @@
       }
     }
 
-    // فصل العملة عن الرقم
     var currencyMatch = raw.match(/جنيه|جنية|ج\.م|EGP/i);
     var currency = currencyMatch ? currencyMatch[0] : '';
     var withoutCur = currency ? raw.replace(currency, '').trim() : raw;
 
-    // إزالة المسافات حول الفاصلة/النقطة فقط (60. 00 => 60.00)
-    // مع الحفاظ على ترتيب الجزء الصحيح أولاً ثم الكسر
+    // إزالة المسافات حول النقطة/الفاصلة دون قلب الجزأين: "60. 00" => "60.00"
     var numStr = withoutCur.replace(/\s*([.,])\s*/g, '$1').trim();
-
     if (!numStr) return;
 
-    // إعادة البناء: الرقم LTR ثم العملة على يمينه
     el.textContent = '';
     el.setAttribute('dir', 'ltr');
     el.style.display = 'inline-flex';
@@ -792,7 +773,6 @@
     }
   }
 
-  // نموذج جمع الواتساب / البريد
   var leadForm = document.getElementById('lead-form');
   if (leadForm) {
     leadForm.addEventListener('submit', function (e) {
