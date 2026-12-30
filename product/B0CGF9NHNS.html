@@ -170,17 +170,14 @@
   }
   .price {
     font-size: 1.6rem; font-weight: 800; color: #b12704;
-    direction: ltr; unicode-bidi: isolate; display: inline-block;
   }
   .price-original {
     font-size: 1rem; color: #777; text-decoration: line-through;
     margin-inline-start: 12px;
-    direction: ltr; unicode-bidi: isolate; display: inline-block;
   }
   .discount {
     background: #b12704; color: #fff; padding: 3px 9px;
     border-radius: 6px; font-size: .9rem; margin-inline-start: 8px;
-    direction: ltr; unicode-bidi: isolate; display: inline-block;
   }
   .rating { color: #e67e22; font-size: .95rem; margin: 8px 0; }
   .availability { color: #067d62; font-weight: 700; margin: 6px 0; }
@@ -189,9 +186,6 @@
     background: #e7f5eb; border: 1px dashed #067d62; color: #045c48;
     padding: 12px 14px; border-radius: 8px; margin: 14px 0;
     font-weight: 600;
-  }
-  .coupon strong {
-    direction: ltr; unicode-bidi: isolate; display: inline-block;
   }
 
   .section-title {
@@ -291,7 +285,7 @@
   <div class="byline">العلامة التجارية: ديفا</div>
   
 
-  <!-- ===== نموذج الواتساب / البريد (في الأعلى مكان الإفصاح) ===== -->
+  <!-- ===== نموذج الواتساب / البريد (في الأعلى) ===== -->
   <div class="lead-box">
     <div class="section-title">🎁 تريد خصومات على أصناف مشابهة؟</div>
     <p>اترك رقم واتساب أو بريدك الإلكتروني ليصلك أقوى العروض والخصومات على منتجات مشابهة لما تشاهده.</p>
@@ -339,11 +333,11 @@
 
   <div class="price-block">
     
-      <span class="price" dir="ltr">جنيه 260 .00</span>
+      <span class="price">جنيه 260 .00</span>
       
-        <span class="price-original" dir="ltr">جنيه 314.00</span>
+        <span class="price-original">جنيه 314.00</span>
       
-      <span class="discount" dir="ltr">-17 %</span>
+      <span class="discount">-17 %</span>
     
   </div>
 
@@ -459,6 +453,88 @@
 
   var h1 = document.querySelector('h1');
   var PRODUCT_TITLE = h1 ? h1.textContent.trim() : '';
+
+  /* ===== تطبيع السعر والخصم لمنع انعكاس الأرقام ===== */
+  function normalizePriceNode(el) {
+    if (!el) return;
+    var raw = (el.textContent || '').replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, '').trim();
+    if (!raw) return;
+
+    // إذا كان السعر غير متاح لا نلمسه
+    if (raw.indexOf('غير متاح') !== -1) return;
+
+    // إصلاح الخصم مثل "% 13-" إلى "-13%"
+    if (el.classList.contains('discount')) {
+      var digits = raw.replace(/[^0-9.,]/g, '');
+      var isNeg = /-|−/.test(raw);
+      var hasPct = /%/.test(raw);
+      if (hasPct && digits) {
+        el.textContent = (isNeg ? '-' : '') + digits + '%';
+        el.setAttribute('dir', 'ltr');
+        el.style.direction = 'ltr';
+        el.style.unicodeBidi = 'isolate';
+        el.style.display = 'inline-block';
+        return;
+      }
+    }
+
+    // فصل العملة عن الرقم
+    var currencyMatch = raw.match(/جنيه|جنية|ج\.م|EGP/i);
+    var currency = currencyMatch ? currencyMatch[0] : '';
+    var withoutCur = currency ? raw.replace(currency, '').trim() : raw;
+
+    // إصلاح القلب العشري مع مسافة مثل "00. 60" أو "42. 237"
+    var numStr = withoutCur;
+    var swapMatch = withoutCur.match(/^(\d+)\s*[.,]\s+(\d+)$/);
+    if (swapMatch) {
+      numStr = swapMatch[2] + '.' + swapMatch[1];
+    } else {
+      var swapMatch2 = withoutCur.match(/^(\d+)\s+[.,]\s*(\d+)$/);
+      if (swapMatch2) {
+        numStr = swapMatch2[2] + '.' + swapMatch2[1];
+      } else {
+        numStr = withoutCur.replace(/\s*([.,])\s*/g, '$1');
+      }
+    }
+
+    if (!numStr) return;
+
+    // إعادة بناء العنصر: الرقم LTR ثم العملة RTL داخل Flex اتجاهه LTR
+    el.textContent = '';
+    el.setAttribute('dir', 'ltr');
+    el.style.display = 'inline-flex';
+    el.style.flexDirection = 'row';
+    el.style.alignItems = 'baseline';
+    el.style.gap = '6px';
+    el.style.direction = 'ltr';
+
+    var numSpan = document.createElement('span');
+    numSpan.textContent = numStr;
+    numSpan.setAttribute('dir', 'ltr');
+    numSpan.style.direction = 'ltr';
+    numSpan.style.unicodeBidi = 'isolate';
+    el.appendChild(numSpan);
+
+    if (currency) {
+      var curSpan = document.createElement('span');
+      curSpan.textContent = currency;
+      curSpan.setAttribute('dir', 'rtl');
+      curSpan.style.direction = 'rtl';
+      curSpan.style.unicodeBidi = 'isolate';
+      el.appendChild(curSpan);
+    }
+  }
+
+  container.querySelectorAll('.price, .price-original, .discount').forEach(normalizePriceNode);
+  container.querySelectorAll('.coupon strong').forEach(function (el) {
+    var raw = (el.textContent || '').replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, '').trim();
+    if (/^[\d.,\s]+$/.test(raw)) {
+      el.setAttribute('dir', 'ltr');
+      el.style.direction = 'ltr';
+      el.style.unicodeBidi = 'isolate';
+      el.style.display = 'inline-block';
+    }
+  });
 
   function isAmazonImageUrl(url) {
     return /^https?:\/\/[^\/]*(media-amazon\.com|ssl-images-amazon\.com|images-amazon\.com|images\.amazon\.com)/i.test(url || '');
